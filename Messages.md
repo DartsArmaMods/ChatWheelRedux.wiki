@@ -3,6 +3,9 @@
 
 After the Chat Wheel Redux rewrite, messages have been moved to being defined in config. This allows multiple mods to add, edit, or remove messages much easier without the need to edit the scripts from CWR itself and re-upload them.
 
+Messages are able to contain either simple or complex tags. Simple tags are special phrases wrapped in [brackets] that are replaced by the return value of a code statement defined in the tag's config class. Complex tags are tags that have a list of options that a user can select from, which then replace the tag in the message's content.
+
+
 ## Usage
 Messages are defined in the `CWR_ChatWheel_Messages` root class. A message's config is made up of three properties, the name displayed in the Chat Wheel, the actual message that gets processed and sent, and the order that the message will appear in the list. These messages are stored to a HashMap that is saved to the `CWR_ChatWheel_messages` variable in uiNamespace upon Pre-Start.
 
@@ -12,7 +15,7 @@ See [CWR_ChatWheel_Messages.hpp](https://github.com/Dart-Armory/ChatWheel-Redux/
 class CWR_ChatWheel_Messages {
     class NeedMedic {
         displayName = "Call Medic";
-        message = "[vl-NeedMedic]I need a medic!";
+        message = "[vl-NeedMedic]I need a medic!"; // Example of a voice line tag
         order = 0;
     };
 };
