@@ -79,9 +79,9 @@ True on success, false otherwise <BOOL>
 Removes a message from the Chat Wheel menu.
 
 **Parameters**
-| Name         | Description                                | Type   | Default Value |
-|:-------------|--------------------------------------------|--------|---------------|
-| _key         | Unique identifier for the message.         | STRING | Required      |
+| Name | Description                        | Type   | Default Value |
+|:-----|------------------------------------|--------|---------------|
+| _key | Unique identifier for the message. | STRING | Required      |
 
 **Returns**
 
@@ -90,4 +90,42 @@ True on success, false otherwise <BOOL>
 **Example**
 ```sqf
 "Custom1" call CWR_chatwheel_fnc_removeMessage;
+```
+
+## Voice Lines
+### fnc_canUseVoiceLine
+Determines if a unit can use a voice line.
+
+**Parameters**
+| Name  | Description | Type   | Default Value |
+|:------|-------------|--------|---------------|
+| _unit | Unit        | OBJECT | Required      |
+
+**Returns**
+
+True if unit can say a voice line, otherwise false <BOOL>
+
+**Example**
+```sqf
+player call CWR_chatwheel_fnc_canUseVoiceLine;
+```
+
+### fnc_useVoiceLine
+Plays a voice line from a given unit.
+
+**Parameters**
+| Name            | Description                              | Type   | Default Value |
+|:----------------|------------------------------------------|--------|---------------|
+| _unit           | Unit                                     | OBJECT | Required      |
+| _voiceLineClass | Class name from CWR_ChatWheel_VoiceLines | STRING | Required      |
+
+**Returns**
+
+None
+
+**Example**
+```sqf
+if (player call CWR_ChatWheel_fnc_canUseVoiceLine) then {
+    [player, "NeedMedic"] call CWR_ChatWheel_fnc_useVoiceLine;
+};
 ```
