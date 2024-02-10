@@ -2,6 +2,102 @@
 
 A library for all *public* Chat Wheel Redux functions. Whether a function is public or not is denoted in the function header. Private functions can still be used, but could have their behavior changed or removed without warning.
 
+## Main
+Non Chat Wheel specific functions that are used as utility functions.
+### fnc_bearingToDirection
+Converts a bearing, a number from 0 to 360 inclusive, to a localized direction name.
+
+**Parameters**
+| Name     | Description | Type   | Default Value |
+|:---------|-------------|--------|---------------|
+| _bearing | Bearing     | NUMBER | Required      |
+
+**Returns**
+
+Localized direction name \<STRING\>
+
+**Example**
+```sqf
+90 call CWR_main_fnc_getDirFromBearing; // Returns "East"
+```
+
+### fnc_getNearbyPlayers
+Returns an array of players near a given position.
+
+**Parameters**
+| Name         | Description                     | Type   | Default Value |
+|:-------------|---------------------------------|--------|---------------|
+| _positionAGL | Position in format PositionAGL. | ARRAY  | Required      |
+| _radius      | Radius in meters.               | NUMBER | Required      |
+
+**Returns**
+
+Array of player units \<ARRAY\>
+
+**Example**
+```sqf
+[getPosAGL player, 30] call CWR_main_fnc_getNearbyPlayers;
+```
+
+### fnc_isPlayer
+Checks if a given unit is a player, includes remote controlled units by default.
+
+**Parameters**
+| Name                     | Description                      | Type   | Default Value |
+|:-------------------------|----------------------------------|--------|---------------|
+| _unit                    | Unit                             | OBJECT | Required      |
+| _includeRemoteControlled | Include remote controlled units. | BOOL   | Required      |
+
+**Returns**
+
+Array of player units \<ARRAY\>
+
+**Example**
+```sqf
+[getPosAGL player, 30] call CWR_main_fnc_getNearbyPlayers;
+```
+
+### fnc_sortByDistance
+Sorts an array of objects based on distance from a given position.
+
+**Parameters**
+| Name         | Description                                              | Type  | Default Value |
+|:-------------|----------------------------------------------------------|-------|---------------|
+| _positionAGL | Position in format PositionAGL.                          | ARRAY | Required      |
+| _objects     | Objects to sort.                                         | ARRAY | Required      |
+| _order       | Sorting order, true for ascending, false for descending. | BOOL  | Required      |
+
+**Returns**
+
+Array of sorted objects \<ARRAY\>
+
+**Example**
+```sqf
+[ASLtoAGL getPosASL player, [unit1]] call CWR_main_fnc_sortByDistance;
+```
+
+### fnc_stringReplace
+Author: Colin J.D. Stewart (PixeL_GaMMa); Edited By: DartRuffian
+
+Replaces all occurences of substrings in a given string with a given value.
+
+**Parameters**
+| Name     | Description                                  | Type          | Default Value |
+|:---------|----------------------------------------------|---------------|---------------|
+| _str     | The string to edit.                          | ARRAY         | Required      |
+| _find    | The substring(s).                            | ARRAY\|STRING | Required      |
+| _replace | The string to replace the substring(s) with. | STRING        | ""            |
+
+**Returns**
+
+The edited string \<STRING\>
+
+**Example**
+```sqf
+["xxx is awesome, I love xxx!", "xxx", "Arma"] call CWR_main_fnc_stringReplace;
+["xxx is awesome, I love yyy!", ["xxx", "yyy"], "Arma"] call CWR_main_fnc_stringReplace;
+```
+
 ## Chat Wheel
 ### fnc_openChatWheel
 Opens the Chat Wheel menu, but does not populate it with any data.
@@ -44,7 +140,7 @@ None
 
 **Returns**
 
-True if opened, false otherwise.
+True if opened, false otherwise. \<BOOL\>
 
 **Example**
 ```sqf
@@ -67,7 +163,7 @@ Adds a message to the Chat Wheel menu. An `_order` of -1 will add the message to
 
 **Returns**
 
-True on success, false otherwise <BOOL>
+True on success, false otherwise \<BOOL\>
 
 **Example**
 ```sqf
@@ -85,7 +181,7 @@ Removes a message from the Chat Wheel menu.
 
 **Returns**
 
-True on success, false otherwise <BOOL>
+True on success, false otherwise \<BOOL\>
 
 **Example**
 ```sqf
@@ -105,7 +201,7 @@ E.g. [weapon] is replaced with the displayName of the author's current held weap
 
 **Returns**
 
-The processed message <STRING>
+The processed message \<STRING\>
 
 **Example**
 ```sqf
@@ -122,7 +218,7 @@ Finds and returns all voice line tags in a message. Voice line tags are tags tha
 
 **Returns**
 
-Array of all voice line tags <ARRAY>
+Array of all voice line tags \<ARRAY\>
 
 **Example**
 ```sqf
@@ -141,7 +237,7 @@ Determines if a unit can use a voice line.
 
 **Returns**
 
-True if unit can say a voice line, otherwise false <BOOL>
+True if unit can say a voice line, otherwise false \<BOOL\>
 
 **Example**
 ```sqf
