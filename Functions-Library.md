@@ -92,6 +92,43 @@ True on success, false otherwise <BOOL>
 "Custom1" call CWR_chatwheel_fnc_removeMessage;
 ```
 
+## Tags
+### fnc_processTags
+Processes a message for "simple" tags. A simple tag does not require user input and is text replaced with a code output.
+E.g. [weapon] is replaced with the displayName of the author's current held weapon.
+
+**Parameters**
+| Name     | Description        | Type   | Default Value |
+|:---------|--------------------|--------|---------------|
+| _author  | Unit               | OBJECT | Required      |
+| _message | Message to process | STRING | Required      |
+
+**Returns**
+
+The processed message <STRING>
+
+**Example**
+```sqf
+[player, "A message, optionally with [tags]"] call CWR_chatwheel_fnc_processTags;
+```
+
+### fnc_findVoiceTags
+Finds and returns all voice line tags in a message. Voice line tags are tags that begin with "vl-". A voice line tag must match the regex pattern: `"\[vl-[A-z0-9]+\]/g"` to be recognized and processed properly.
+
+**Parameters**
+| Name     | Description     | Type   | Default Value |
+|:---------|-----------------|--------|---------------|
+| _message | Message to scan | STRING | Required      |
+
+**Returns**
+
+Array of all voice line tags <ARRAY>
+
+**Example**
+```sqf
+"[vl-voiceLine]A message[vl-voiceLine2]" call CWR_chatwheel_fnc_findVoiceTags; // Returns ["vl-voiceLine", "vl-voiceLine2"]
+```
+
 ## Voice Lines
 ### fnc_canUseVoiceLine
 Determines if a unit can use a voice line.
