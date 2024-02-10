@@ -2,6 +2,56 @@
 
 A library for all *public* Chat Wheel Redux functions. Whether a function is public or not is denoted in the function header. Private functions can still be used, but could have their behavior changed or removed without warning.
 
+## Chat Wheel
+### fnc_openChatWheel
+Opens the Chat Wheel menu, but does not populate it with any data.
+
+**Parameters**
+
+None
+
+**Returns**
+
+None
+
+**Example**
+```sqf
+call CWR_chatwheel_fnc_openChatWheel;
+```
+
+### fnc_closeChatWheel
+Closes the Chat Wheel menu.
+
+**Parameters**
+
+None
+
+**Returns**
+
+None
+
+**Example**
+```sqf
+call CWR_chatwheel_fnc_closeChatWheel;
+```
+
+### fnc_toggleChatWheel
+Opens or closes the Chat Wheel, based on its current state.
+
+**Parameters**
+
+None
+
+**Returns**
+
+True if opened, false otherwise.
+
+**Example**
+```sqf
+call CWR_chatwheel_fnc_openChatWheel;
+call CWR_chatwheel_fnc_toggleChatWheel; // Returns false
+```
+
 ## Messages
 ### fnc_addMessage
 Adds a message to the Chat Wheel menu. An `_order` of -1 will add the message to the end of the list. More specifically, it will give the message an order equal to the number of current elements in the list.
