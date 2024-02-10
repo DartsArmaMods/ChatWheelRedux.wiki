@@ -1,0 +1,43 @@
+# Functions Library
+
+A library for all *public* Chat Wheel Redux functions. Whether a function is public or not is denoted in the function header. Private functions can still be used, but could have their behavior changed or removed without warning.
+
+## Messages
+### fnc_addMessage
+Adds a message to the Chat Wheel menu. An `_order` of -1 will add the message to the end of the list. More specifically, it will give the message an order equal to the number of current elements in the list.
+
+**Parameters**
+| Name         | Description                                | Type   | Default Value |
+|:-------------|--------------------------------------------|--------|---------------|
+| _key         | Unique identifier for the message.         | STRING | Required      |
+| _displayName | The name displayed in the Chat Wheel.      | STRING | Required      |
+| _message     | The actual message sent, can include tags. | STRING | Required      |
+| _order       | The order to sort the message by.          | NUMBER | -1            |
+| _overwrite   | Overwrite existing message if present.     | BOOL   | false         |
+
+**Returns**
+
+True on success, false otherwise <BOOL>
+
+**Example**
+```sqf
+["Custom1", "Custom 1", "This is my custom message", 10] call CWR_chatwheel_fnc_addMessage;
+["Custom1", "Edited", "This is my custom edited message", 10, true] call CWR_chatwheel_fnc_addMessage;
+```
+
+### fnc_removeMessage
+Removes a message from the Chat Wheel menu.
+
+**Parameters**
+| Name         | Description                                | Type   | Default Value |
+|:-------------|--------------------------------------------|--------|---------------|
+| _key         | Unique identifier for the message.         | STRING | Required      |
+
+**Returns**
+
+True on success, false otherwise <BOOL>
+
+**Example**
+```sqf
+"Custom1" call CWR_chatwheel_fnc_removeMessage;
+```
