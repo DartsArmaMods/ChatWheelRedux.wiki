@@ -23,26 +23,3 @@ class CWR_ChatWheel_Messages {
 
 ## Script
 Messages can also be added or removed post game launch using the [CWR_ChatWheel_fnc_addMessage](https://github.com/Dart-Armory/ChatWheel-Redux/blob/rewrite/addons/chatwheel/functions/fnc_addMessage.sqf) and [CWR_ChatWheel_fnc_removeMessage](https://github.com/Dart-Armory/ChatWheel-Redux/blob/rewrite/addons/chatwheel/functions/fnc_removeMessage.sqf) functions.
-
-## Functions
-These functions will be later moved to the Functions Library page once completed.
-
-### fnc_addMessage
-**Parameters**
-- `_key`  Unique identifier for the message. <STRING>
-- `_displayName`  The name displayed in the Chat Wheel. <STRING>
-- `_message` The actual message sent, can include tags. <STRING>
-- `_order` The order to sort the message by (optional, default: -1 will put message at the end of the list). <NUMBER>
-- `_overwrite` Overwrite existing message if it exists (optional, default: false) <BOOL>
-
-**Returns**
-
-True on success, false otherwise <BOOL>
-
-### fnc_removeMessage
-**Parameters**
-- `_key`  Unique identifier. <STRING>
-
-**Returns**
-
-True on success, false otherwise <BOOL>
