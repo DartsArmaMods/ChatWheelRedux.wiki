@@ -22,4 +22,4 @@ class CWR_ChatWheel_Messages {
 ```
 
 ## Script
-Messages can also be added or removed post game launch using the [CWR_ChatWheel_fnc_addMessage](https://github.com/Dart-Armory/ChatWheel-Redux/blob/rewrite/addons/chatwheel/functions/fnc_addMessage.sqf) and [CWR_ChatWheel_fnc_removeMessage](https://github.com/Dart-Armory/ChatWheel-Redux/blob/rewrite/addons/chatwheel/functions/fnc_removeMessage.sqf) functions.
+Messages can also be added or removed post game launch using the [CWR_ChatWheel_fnc_addMessage](https://github.com/Dart-Armory/ChatWheel-Redux/wiki/Functions-Library#fnc_addmessage) and [CWR_ChatWheel_fnc_removeMessage](https://github.com/Dart-Armory/ChatWheel-Redux/wiki/Functions-Library#fnc_removemessage) functions.
