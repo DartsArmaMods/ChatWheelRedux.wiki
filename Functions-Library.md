@@ -98,6 +98,8 @@ The edited string \<STRING\>
 ["xxx is awesome, I love yyy!", ["xxx", "yyy"], "Arma"] call CWR_main_fnc_stringReplace;
 ```
 
+<br><br>
+
 ## Chat Wheel
 ### fnc_openChatWheel
 Opens the Chat Wheel menu, but does not populate it with any data.
@@ -188,6 +190,8 @@ True on success, false otherwise \<BOOL\>
 "Custom1" call CWR_chatwheel_fnc_removeMessage;
 ```
 
+<br><br>
+
 ## Tags
 ### fnc_processTags
 Processes a message for "simple" tags. A simple tag does not require user input and is text replaced with a code output.
@@ -225,6 +229,8 @@ Array of all voice line tags \<ARRAY\>
 // Returns ["vl-voiceLine", "vl-voiceLine2"]
 "[vl-voiceLine]A message[vl-voiceLine2]" call CWR_chatwheel_fnc_findVoiceTags;
 ```
+
+<br><br>
 
 ## Voice Lines
 ### fnc_canUseVoiceLine
