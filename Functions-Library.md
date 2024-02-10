@@ -126,7 +126,8 @@ Array of all voice line tags <ARRAY>
 
 **Example**
 ```sqf
-"[vl-voiceLine]A message[vl-voiceLine2]" call CWR_chatwheel_fnc_findVoiceTags; // Returns ["vl-voiceLine", "vl-voiceLine2"]
+// Returns ["vl-voiceLine", "vl-voiceLine2"]
+"[vl-voiceLine]A message[vl-voiceLine2]" call CWR_chatwheel_fnc_findVoiceTags;
 ```
 
 ## Voice Lines
